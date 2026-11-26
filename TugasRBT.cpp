@@ -58,6 +58,28 @@ private:
         current->setParent(child);
     }
 
+    // Traversal: hasilnya langsung dicetak
+    void inorder(Node* node) {
+        if (node == nil) return;
+        inorder(node->getLeft());
+        cout << node->getKey() << " ";
+        inorder(node->getRight());
+    }
+
+    void preorder(Node* node) {
+        if (node == nil) return;
+        cout << node->getKey() << " ";
+        preorder(node->getLeft());
+        preorder(node->getRight());
+    }
+
+    void postorder(Node* node) {
+        if (node == nil) return;
+        postorder(node->getLeft());
+        postorder(node->getRight());
+        cout << node->getKey() << " ";
+    }
+
     // Gambar node ke kanvas, hasilnya kolom tengah node
     int gambar(Node* node, int depth) {
         if (node == nil) return -1;
@@ -173,6 +195,10 @@ public:
         }
         cout << "\n\033[41;97m[R]\033[0m = merah, \033[100;97m[B]\033[0m = hitam" << endl;
         cout << "/ = ke anak kiri, \\ = ke anak kanan" << endl << endl;
+
+        cout << "Inorder   : "; inorder(root);   cout << endl;
+        cout << "Preorder  : "; preorder(root);  cout << endl;
+        cout << "Postorder : "; postorder(root); cout << endl << endl;
     }
 };
 
